@@ -21,7 +21,7 @@ jobs:
             node-version: '20'
 
       - name: Cypress run
-        uses: cypress-io/github-action@v6
+        uses: cypress-io/github-action@v7
         with:
           build: npm run build
           start: npm start
@@ -29,7 +29,7 @@ jobs:
 
       - name: Cypress component tests
         if: ${{ !cancelled() }}
-        uses: cypress-io/github-action@v6
+        uses: cypress-io/github-action@v7
         with:
           install: false
           component: true
