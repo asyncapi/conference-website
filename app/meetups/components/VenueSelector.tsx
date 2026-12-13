@@ -60,6 +60,7 @@ function VenueSelector({
                       type="button"
                       outline
                       className="text-white w-full hover:bg-gradient-bg border border-white/20 px-6 py-3 rounded-full"
+                      test={`meetup-country-${venue.country}`}
                       onClick={() => onVenueSelect(venue)}
                     >
                       {venue.country}
@@ -82,6 +83,7 @@ function VenueSelector({
               <Button
                 type="button"
                 className="mb-10 flex items-center sm:mb-6"
+                test="meetup-back"
                 onClick={() => onVenueSelect(null)}
                 outline
                 icon={<Arrow className="w-4 rotate-180" />}
@@ -100,6 +102,7 @@ function VenueSelector({
                       outline
                       key={city.name}
                       className="text-white border border-white/20 px-6 py-3 rounded-full text-center"
+                      test={`meetup-city-${city.name}`}
                     >
                       {city.name}
                     </Button>
