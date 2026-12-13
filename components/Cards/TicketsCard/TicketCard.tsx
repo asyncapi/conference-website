@@ -28,7 +28,7 @@ const TicketCard = ({
           type="button"
           onClick={prevTicket}
           className="h-11 w-11 border border-white/20 bg-[#382855] p-0 shadow-lg shadow-black/20 transition-colors hover:bg-[#49346d] !justify-center"
-          aria-label="Previous ticket"
+          ariaLabel="Previous ticket"
           outline={true}
           icon={<Arrows direction="left" className="h-6 w-6" fill="#ffffff" />}
           iconPosition="left"
@@ -38,7 +38,7 @@ const TicketCard = ({
           type="button"
           onClick={nextTicket}
           className="h-11 w-11 border border-white/20 bg-[#382855] p-0 shadow-lg shadow-black/20 transition-colors hover:bg-[#49346d] !justify-center"
-          aria-label="Next ticket"
+          ariaLabel="Next ticket"
           outline={true}
           icon={<Arrows direction="right" className="h-6 w-6" fill="#ffffff" />}
           iconPosition="left"
@@ -165,6 +165,7 @@ const TicketCard = ({
               }`}
               onClick={() => setCurrentIndex(index)}
               aria-label={`Go to ticket ${index + 1}`}
+              aria-current={index === currentIndex}
             />
           );
         })}
