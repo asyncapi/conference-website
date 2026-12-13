@@ -77,6 +77,7 @@ const TicketCard = ({
           return (
             <div
               key={ticket.id}
+              data-test="ticket-card"
               className="absolute top-0 left-0 right-0 transition-all duration-500 ease-in-out"
               style={{
                 transform,

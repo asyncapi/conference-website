@@ -3,6 +3,9 @@ import { LinkItem } from '../../types/types';
 
 const venueLinks: LinkItem[] =
   navData.find((link) => link.title === 'Venue')?.subMenu ?? [];
+const pageLinks = navData.filter((link) =>
+  ['Meetups', 'Past Editions'].includes(link.title)
+);
 
 // Resolved against baseUrl so the suite does not depend on a fixed host.
 const urlOf = (ref: string) =>
@@ -53,6 +56,49 @@ describe('Navbar links', () => {
       cy.getTestData('nav-Venue').trigger('mouseover');
       cy.getTestData(`nav-sub-${val.title}`).click();
       cy.url().should('eq', urlOf(val.ref));
+    });
+  });
+
+  pageLinks.forEach((link) => {
+    it(`should redirect to ${link.title}`, () => {
+      cy.getTestData(`nav-${link.title}`).find('a').click();
+
+      cy.url().should('eq', urlOf(link.ref));
+    });
+  });
+
+  describe('Venue submenu', () => {
+    const trigger = () => cy.getTestData('nav-Venue').find('button');
+    const item = (index: number) =>
+      cy.getTestData(`nav-sub-${venueLinks[index].title}`);
+    const lastIndex = venueLinks.length - 1;
+
+    it('should open on hover and close on a click outside', () => {
+      cy.getTestData('nav-Venue').trigger('mouseover');
+      trigger().should('have.attr', 'aria-expanded', 'true');
+      venueLinks.forEach((_, index) => item(index).should('be.visible'));
+
+      cy.getTestData('about-section').trigger('mousedown');
+      trigger().should('have.attr', 'aria-expanded', 'false');
+      item(0).should('not.exist');
+    });
+
+    it('should be usable with the keyboard', () => {
+      trigger().focus().trigger('keydown', { key: 'Enter' });
+      item(0).should('have.focus');
+
+      item(0).trigger('keydown', { key: 'ArrowDown' });
+      item(1).should('have.focus');
+
+      item(1).trigger('keydown', { key: 'ArrowUp' });
+      item(0).should('have.focus');
+
+      item(0).trigger('keydown', { key: 'ArrowUp' });
+      item(lastIndex).should('have.focus');
+
+      item(lastIndex).trigger('keydown', { key: 'Escape' });
+      item(0).should('not.exist');
+      trigger().should('have.focus');
     });
   });
 
@@ -113,6 +159,17 @@ describe('Navbar links', () => {
       cy.getTestData('nav-Venue').click();
       cy.getTestData(`nav-sub-${val.title}`).click();
       cy.url().should('eq', urlOf(val.ref));
+    });
+  });
+
+  pageLinks.forEach((link) => {
+    it(`should redirect to ${link.title} mobile view`, () => {
+      cy.viewport(700, 800);
+      cy.getTestData('nav-Hamberger').click();
+
+      cy.getTestData(`nav-${link.title}`).should('be.visible').click();
+
+      cy.url().should('eq', urlOf(link.ref));
     });
   });
 });
