@@ -60,6 +60,7 @@ export default function HomePage({
           <div className="flex items-center flex-col justify-center">
             <div
               id="speakers"
+              data-test="speakers-section"
               className="relative flex flex-col items-center justify-center pt-20 lg:pt-8"
             >
               <div className="text-center">

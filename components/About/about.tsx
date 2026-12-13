@@ -41,10 +41,7 @@ function About(): JSX.Element {
             We are currently looking for sponsors, for more details please read
             our Sponsorship Prospectus.
           </Paragraph>
-          <div
-            className="mt-10 flex gap-4 sm:flex-col lg:justify-center"
-            data-test="prospectus-download"
-          >
+          <div className="mt-10 flex gap-4 sm:flex-col lg:justify-center">
             <a
               className="flex justify-center"
               href="https://opencollective.com/asyncapi/events/asyncapi-conference-e9fd5b06"
@@ -61,6 +58,7 @@ function About(): JSX.Element {
               className="flex justify-center "
               href="/pdf/conf-2026.pdf"
               download={`conf ${new Date().getFullYear()}.pdf`}
+              data-test="prospectus-download"
             >
               <Button
                 type="button"

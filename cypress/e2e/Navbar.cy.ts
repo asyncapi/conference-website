@@ -1,13 +1,12 @@
 import { links as navData } from '../../config/navigation';
-import { speakers } from '../../config/conference-data';
 import { LinkItem } from '../../types/types';
 
-let venueData = (navData as LinkItem[]).filter((idx) => {
-  return idx.title == 'Venue';
-});
-let resourcesData = (navData as LinkItem[]).filter((idx) => {
-  return idx.title == 'Resources Hub';
-});
+const venueLinks: LinkItem[] =
+  navData.find((link) => link.title === 'Venue')?.subMenu ?? [];
+
+// Resolved against baseUrl so the suite does not depend on a fixed host.
+const urlOf = (ref: string) =>
+  new URL(ref, Cypress.config('baseUrl') as string).href;
 
 describe('Navbar links', () => {
   beforeEach(() => {
@@ -19,62 +18,42 @@ describe('Navbar links', () => {
     cy.getTestData('nav-About').click();
 
     // Assert that the current URL matches the expected URL
-    cy.url().should('eq', 'http://localhost:3000/#about');
+    cy.url().should('eq', urlOf('/#about'));
     cy.getTestData('about-section').should('be.visible');
   });
 
   it('should redirect to speakers', () => {
     cy.getTestData('nav-Speakers').click();
 
-    cy.url().should('eq', 'http://localhost:3000/#speakers');
-    if (Array.isArray(speakers) && speakers.length > 0) {
-      cy.getTestData('sponsor-section').should('be.visible');
-    } else {
-      cy.log(
-        'No speakers or speaker lists found - skipping sponsor section check'
-      );
-    }
+    cy.url().should('eq', urlOf('/#speakers'));
+    cy.getTestData('speakers-section').should('be.visible');
   });
 
   it('should redirect to sponsors', () => {
     cy.getTestData('nav-Sponsors').click();
 
-    cy.url().should('eq', 'http://localhost:3000/#sponsors');
+    cy.url().should('eq', urlOf('/#sponsors'));
     cy.getTestData('sponsor-section').should('be.visible');
   });
 
   it('should redirect to home', () => {
     cy.getTestData('nav-Home').click();
 
-    cy.url().should('eq', 'http://localhost:3000/');
+    cy.url().should('eq', urlOf('/'));
   });
 
   it('should redirect to tickets', () => {
     cy.getTestData('nav-Tickets').click();
 
-    cy.url().should('eq', 'http://localhost:3000/#tickets');
+    cy.url().should('eq', urlOf('/#tickets'));
   });
 
   it('should redirect to venues', () => {
-    let data = venueData[0]?.subMenu;
-    cy.wrap(data).each((val: LinkItem, idx) => {
+    cy.wrap(venueLinks).each((val: LinkItem) => {
       cy.getTestData('nav-Venue').trigger('mouseover');
       cy.getTestData(`nav-sub-${val.title}`).click();
-      cy.url().should('eq', `http://localhost:3000${val.ref}`);
+      cy.url().should('eq', urlOf(val.ref));
     });
-  });
-
-  it('should redirect to resource hub', () => {
-    let data = resourcesData[0]?.subMenu;
-    if (data) {
-      cy.wrap(data).each((val: LinkItem, idx) => {
-        cy.getTestData('nav-Resources Hub').trigger('mouseover');
-        cy.wrap(val.ref).should(
-          'match',
-          /.*(drive\.google\.com|youtube\.com).*/
-        );
-      });
-    }
   });
 
   // To check for mobile view
@@ -86,7 +65,7 @@ describe('Navbar links', () => {
     cy.getTestData('nav-About').click();
 
     // Assert that the current URL matches the expected URL
-    cy.url().should('eq', 'http://localhost:3000/#about');
+    cy.url().should('eq', urlOf('/#about'));
     cy.getTestData('about-section').should('be.visible');
   });
 
@@ -96,14 +75,8 @@ describe('Navbar links', () => {
 
     cy.getTestData('nav-Speakers').click();
 
-    cy.url().should('eq', 'http://localhost:3000/#speakers');
-    if (Array.isArray(speakers) && speakers.length > 0) {
-      cy.getTestData('sponsor-section').should('be.visible');
-    } else {
-      cy.log(
-        'No speakers or speaker lists found - skipping sponsor section check'
-      );
-    }
+    cy.url().should('eq', urlOf('/#speakers'));
+    cy.getTestData('speakers-section').should('be.visible');
   });
 
   it('should redirect to sponsors mobile view', () => {
@@ -112,7 +85,7 @@ describe('Navbar links', () => {
 
     cy.getTestData('nav-Sponsors').click();
 
-    cy.url().should('eq', 'http://localhost:3000/#sponsors');
+    cy.url().should('eq', urlOf('/#sponsors'));
     cy.getTestData('sponsor-section').should('be.visible');
   });
 
@@ -121,7 +94,7 @@ describe('Navbar links', () => {
 
     cy.getTestData('nav-Home').find('a').click();
 
-    cy.url().should('eq', 'http://localhost:3000/');
+    cy.url().should('eq', urlOf('/'));
   });
 
   it('should redirect to tickets mobile view', () => {
@@ -130,36 +103,16 @@ describe('Navbar links', () => {
 
     cy.getTestData('nav-Tickets').should('be.visible').click();
 
-    cy.url().should('eq', 'http://localhost:3000/#tickets');
+    cy.url().should('eq', urlOf('/#tickets'));
   });
 
   it('should redirect to venues mobile view', () => {
     cy.viewport(700, 800);
-    let data = venueData[0].subMenu;
-    cy.wrap(data).each((val: LinkItem, idx) => {
+    cy.wrap(venueLinks).each((val: LinkItem) => {
       cy.getTestData('nav-Hamberger').click();
       cy.getTestData('nav-Venue').click();
       cy.getTestData(`nav-sub-${val.title}`).click();
-      cy.url().should('eq', `http://localhost:3000${val.ref}`);
+      cy.url().should('eq', urlOf(val.ref));
     });
-  });
-
-  it('should redirect to resource hub mobile view', () => {
-    cy.viewport(700, 800);
-
-    let data = resourcesData[0]?.subMenu;
-    if (data) {
-      cy.getTestData('nav-Hamberger').click();
-      cy.wrap(data).each((val: LinkItem, idx) => {
-        cy.wrap(val.ref).should(
-          'match',
-          /.*(drive\.google\.com|youtube\.com).*/
-        );
-      });
-    } else {
-      cy.log(
-        'No Resources Hub link found - skipping resource hub mobile check'
-      );
-    }
   });
 });

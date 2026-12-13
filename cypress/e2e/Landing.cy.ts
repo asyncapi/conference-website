@@ -1,4 +1,3 @@
-import path from 'path';
 import { cities, speakers } from '../../config/conference-data';
 
 describe('Landing Page Tests', () => {
@@ -17,23 +16,23 @@ describe('Landing Page Tests', () => {
     cy.getTestData('about-section').should('be.visible');
   });
 
-  it('Verify the downloaded file', () => {
+  it('Should offer the sponsorship prospectus as a download', () => {
     const Year = new Date().getFullYear();
-    cy.getTestData('prospectus-download').should('be.visible');
-    cy.getTestData('prospectus-download').click();
 
-    const downloadsFolder = Cypress.config('downloadsFolder') as string;
-    cy.readFile(path.join(downloadsFolder, `conf ${Year}.pdf`)).should('exist');
+    cy.getTestData('prospectus-download')
+      .should('be.visible')
+      .and('have.attr', 'download', `conf ${Year}.pdf`)
+      .invoke('attr', 'href')
+      .then((href) => {
+        cy.request(href as string)
+          .its('status')
+          .should('eq', 200);
+      });
   });
 
   it('Should contain Speakers section', () => {
-    if (Array.isArray(speakers) && speakers.length > 0) {
-      cy.getTestData('sponsor-section').should('be.visible');
-    } else {
-      cy.log(
-        'No speakers or speaker lists found - skipping sponsor section check'
-      );
-    }
+    cy.getTestData('speakers-section').should('be.visible');
+    cy.getTestData('speaker-card').should('have.length', speakers.length);
   });
 
   it('Should contain Ticket section', () => {
