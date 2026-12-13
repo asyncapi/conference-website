@@ -15,6 +15,7 @@
     "generate:assets": "echo \"No assets to configure\"",
     "test": "npm run test:pretalx-sync",
     "cy:open": "cypress open",
+    "cy:run": "cypress run",
     "release": "echo \"No release to npm for this project\"",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"

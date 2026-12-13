@@ -25,6 +25,7 @@ jobs:
         with:
           build: npm run build
           start: npm start
+          wait-on: 'http://localhost:3000'
 
       - name: Cypress component tests
         if: ${{ !cancelled() }}
@@ -32,3 +33,11 @@ jobs:
         with:
           install: false
           component: true
+
+      - name: Upload screenshots of failed tests
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots
+          if-no-files-found: ignore
