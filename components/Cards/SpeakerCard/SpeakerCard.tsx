@@ -28,7 +28,7 @@ function SpeakerCard({
   return (
     <div
       className={` w-full text-center flex flex-col items-center card rounded-md p-7 ${className}`}
-      data-test="speakers-section"
+      data-test="speaker-card"
     >
       <div className="w-75 h-75 lg:w-64 lg:h-64 relative overflow-hidden  rounded-full border-2 border-gray-300 bg-gray-800">
         <Image

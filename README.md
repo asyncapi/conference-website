@@ -57,22 +57,28 @@ Then in the Cypress UI:
 **Headless Mode (CI/CD)**
 
 ```bash
-# Make sure the dev server is running
-npm run dev
+# Build and start the site, the same way CI does
+npm run build && npm start
 
 # In another terminal, run all tests
-npx cypress run
+npm run cy:run
 
 # Run specific test file
-npx cypress run --spec "cypress/e2e/Navbar.cy.ts"
+npm run cy:run -- --spec "cypress/e2e/Navbar.cy.ts"
 ```
+
+The tests read their expectations from `config/`, so updating conference data (cities, speakers, tickets, CFP dates) does not require touching them. They never open third-party sites, and the registration tests stub the API, so no credentials are needed.
 
 ### Available Test Suites
 
 - `cypress/e2e/Navbar.cy.ts` - Navigation tests (desktop & mobile)
 - `cypress/e2e/Footer.cy.ts` - Footer component tests
-- `cypress/e2e/Landing.cy.ts` - Landing page tests
-- `cypress/e2e/Venue.cy.ts` - Venue page tests
+- `cypress/e2e/Landing.cy.ts` - Landing page tests (sections, speaker filter, tickets, back to top)
+- `cypress/e2e/Venue.cy.ts` - Venue page tests, one run per city
+- `cypress/e2e/Registration.cy.ts` - Registration form tests (steps, validation, submit states)
+- `cypress/e2e/Cfp.cy.ts` - Call for Proposals page tests
+- `cypress/e2e/Editions.cy.ts` - Past editions page tests
+- `cypress/e2e/Meetups.cy.ts` - Meetups page tests
 - `cypress/e2e/Gallery.cy.ts` - Gallery page tests
 
 ## Gallery

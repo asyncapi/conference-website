@@ -25,6 +25,8 @@ const BackToTopButton: React.FC = () => {
       }
     };
 
+    // The page can already be scrolled when this mounts (reload, /#tickets).
+    toggleVisibility();
     window.addEventListener('scroll', throttledToggleVisibility);
 
     return () => {

@@ -92,7 +92,7 @@ function StepTwoRegistration({
           </Button>
 
           {/* Next */}
-          <Button type="submit" className="flex-1" test="reg-step-three-next">
+          <Button type="submit" className="flex-1" test="reg-step-two-next">
             Next
           </Button>
         </div>

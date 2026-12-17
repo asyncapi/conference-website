@@ -1,3 +1,31 @@
+const externalLinks = [
+  {
+    name: 'Code of Conduct',
+    dataTest: 'code-of-conduct',
+    href: 'https://github.com/asyncapi/community/blob/master/CODE_OF_CONDUCT.md',
+  },
+  {
+    name: 'Github',
+    dataTest: 'footer-Github',
+    href: 'https://github.com/asyncapi',
+  },
+  {
+    name: 'Linkedin',
+    dataTest: 'footer-Linkedin',
+    href: 'https://www.linkedin.com/company/asyncapi',
+  },
+  {
+    name: 'Twitter(X)',
+    dataTest: 'footer-Twitter(X)',
+    href: 'https://x.com/asyncapispec',
+  },
+  {
+    name: 'YouTube',
+    dataTest: 'footer-youtube',
+    href: 'https://www.youtube.com/asyncapi',
+  },
+];
+
 describe('Footer links', () => {
   beforeEach(() => {
     cy.visit('/');
@@ -11,50 +39,15 @@ describe('Footer links', () => {
     cy.getTestData('footer').contains('Code of Conduct');
   });
 
-  it('Code of Conduct should redirect to the correct page', () => {
-    cy.getTestData('code-of-conduct').invoke('removeAttr', 'target').click();
-
-    cy.origin(
-      'https://github.com/asyncapi/community/blob/master/CODE_OF_CONDUCT.md',
-      () => {
-        cy.url().should(
-          'eq',
-          'https://github.com/asyncapi/community/blob/master/CODE_OF_CONDUCT.md'
-        );
-      }
-    );
-  });
-
-  it('Github should redirect to correct page', () => {
-    cy.getTestData('footer-Github').invoke('removeAttr', 'target').click();
-
-    cy.origin('https://github.com/asyncapi', () => {
-      cy.url().should('eq', 'https://github.com/asyncapi');
+  // The links are checked by their attributes. Following them would make the
+  // result depend on third-party sites answering the CI runner.
+  externalLinks.forEach((link) => {
+    it(`${link.name} should link to the correct page in a new tab`, () => {
+      cy.getTestData(link.dataTest)
+        .should('have.attr', 'href', link.href)
+        .and('have.attr', 'target', '_blank')
+        .and('have.attr', 'rel', 'noreferrer');
     });
-  });
-
-  it('Linkedin should redirect to correct page', () => {
-    cy.getTestData('footer-Linkedin').invoke('removeAttr', 'target').click();
-
-    cy.origin('https://www.linkedin.com', () => {
-      cy.url().should('include', 'linkedin.com/company/asyncapi');
-    });
-  });
-
-  it('Twitter(X) should redirect to correct page', () => {
-    cy.getTestData('footer-Twitter(X)').invoke('removeAttr', 'target').click();
-
-    cy.origin('https://x.com', () => {
-      cy.url().should('include', 'asyncapispec');
-    });
-  });
-
-  it('YouTube should redirect to correct page', () => {
-    cy.getTestData('footer-youtube').should(
-      'have.attr',
-      'href',
-      'https://www.youtube.com/asyncapi'
-    );
   });
 
   it('Should Contain AsyncAPI Conference Logo', () => {

@@ -32,3 +32,11 @@ jobs:
         with:
           install: false
           component: true
+
+      - name: Upload screenshots of failed tests
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots
+          if-no-files-found: ignore

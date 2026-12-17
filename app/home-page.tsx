@@ -60,6 +60,7 @@ export default function HomePage({
           <div className="flex items-center flex-col justify-center">
             <div
               id="speakers"
+              data-test="speakers-section"
               className="relative flex flex-col items-center justify-center pt-20 lg:pt-8"
             >
               <div className="text-center">
@@ -106,6 +107,7 @@ export default function HomePage({
                       <div className="space-x-4 lg:w-full flex justify-between">
                         <Button
                           type="button"
+                          test="speaker-filter-All"
                           onClick={() => {
                             handleSpeakers('all');
                             setCurrentCity({ name: 'All' });
@@ -132,6 +134,7 @@ export default function HomePage({
                             >
                               <Button
                                 type="button"
+                                test={`speaker-filter-${city.name}`}
                                 className={`w-30 ${typeof currentCity !== 'string' &&
                                   currentCity.name === city.name
                                   ? 'gradient-bg'

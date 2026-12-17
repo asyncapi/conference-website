@@ -3,6 +3,6 @@ describe('Gallery page', () => {
     cy.visit('/');
     cy.getTestData('nav-Gallery').click();
 
-    cy.url().should('eq', 'http://localhost:3000/gallery');
+    cy.location('pathname').should('eq', '/gallery');
   });
 });
