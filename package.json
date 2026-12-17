@@ -42,7 +42,7 @@
     "@storybook/addon-docs": "^10.6.0",
     "@storybook/addon-links": "^10.6.0",
     "@storybook/addon-onboarding": "^10.6.0",
-    "@storybook/nextjs": "^10.6.0",
+    "@storybook/nextjs": "^11.0.7",
     "@types/nodemailer": "^6.4.17",
     "@types/react-dom": "^19.1.6",
     "@types/react-slick": "^0.23.13",
